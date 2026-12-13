@@ -29,8 +29,8 @@
                       url = "http://192.168.100.3:3001";
                     }
                     {
-                      title = "Netdata";
-                      url = "http://192.168.100.3:19999";
+                      title = "Glances";
+                      url = "http://192.168.100.3:61208";
                     }
                     {
                       title = "Blocky";
@@ -53,8 +53,8 @@
                           url = "http://192.168.100.3:3001";
                         }
                         {
-                          title = "Netdata";
-                          url = "http://192.168.100.3:19999";
+                          title = "Glances";
+                          url = "http://192.168.100.3:61208";
                         }
                         {
                           title = "Blocky";
