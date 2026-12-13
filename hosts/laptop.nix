@@ -6,7 +6,7 @@
 {
   imports = [ ../modules/media.nix ../modules/sops.nix ../modules/tailscale.nix ../modules/blocky.nix ../modules/uptime-kuma.nix ../modules/glances.nix ../modules/glance.nix ];
 
-  networking.hostName = "acer-laptop";
+  networking.hostName = "homelab";
 
   # Wired is static, no DHCP. Same 192.168.100.3/24 as the old lease, so hitless.
   networking.useDHCP = false;

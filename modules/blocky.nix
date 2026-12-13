@@ -27,6 +27,7 @@
       };
       customDNS.mapping = {
         "acer-laptop.lan" = "192.168.100.3";
+        "homelab.lan" = "192.168.100.3";
       };
       log.level = "info";
     };
