@@ -22,19 +22,14 @@
   ];
 
   services.beszel.agent = {
-    enable = true;
-    # Secret file must contain `KEY=<token>` (EnvironmentFile format).
-    # systemd reads it as root, so 0400 root works with DynamicUser.
-    environmentFile = config.sops.secrets.beszel_agent_key.path;
-    environment = {
-      PORT = "45876";
-    };
+    # Disabled: agent auth (KEY/TOKEN) is issued in the hub UI per system,
+    # so it can't be declarative. Hub + Kuma + Glance cover the homelab.
+    enable = false;
   };
 
   # LAN-only: expose on wired LAN, not on tailscale0.
   networking.firewall.interfaces."enp1s0f1".allowedTCPPorts = [
     3001
     8090
-    45876
   ];
 }
