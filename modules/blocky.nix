@@ -20,10 +20,18 @@
       ];
       blocking = {
         denylists.ads = [
-          "https://s3.amazonaws.com/lists.disconnect.me/simple_ad.txt"
+          "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/pro.txt"
           "https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts"
         ];
-        clientGroupsBlock.default = [ "ads" ];
+        denylists.security = [
+          "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/tif.medium.txt"
+        ];
+        allowlists.ads = [
+          "/etc/blocky/allowlist.txt"
+        ];
+        clientGroupsBlock.default = [ "ads" "security" ];
+        blockType = "zeroIp";
+        loading.refreshPeriod = "24h";
       };
       customDNS.mapping = {
         "acer-laptop.lan" = "192.168.100.3";
@@ -32,6 +40,13 @@
       log.level = "info";
     };
   };
+
+  # Allowlist as a real file: blocky treats bare strings as file paths,
+  # inline domains need YAML literal-block syntax which Nix YAML gen
+  # does not emit. File source is unambiguous.
+  environment.etc."blocky/allowlist.txt".text = ''
+    p.typekit.net
+  '';
 
   # Free :53 (systemd-resolved stub would conflict with blocky).
   services.resolved.enable = false;
