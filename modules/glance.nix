@@ -29,8 +29,8 @@
                       url = "http://192.168.100.3:3001";
                     }
                     {
-                      title = "Beszel";
-                      url = "http://192.168.100.3:8090";
+                      title = "Netdata";
+                      url = "http://192.168.100.3:19999";
                     }
                     {
                       title = "Blocky";
@@ -53,8 +53,8 @@
                           url = "http://192.168.100.3:3001";
                         }
                         {
-                          title = "Beszel";
-                          url = "http://192.168.100.3:8090";
+                          title = "Netdata";
+                          url = "http://192.168.100.3:19999";
                         }
                         {
                           title = "Blocky";
