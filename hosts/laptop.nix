@@ -4,7 +4,7 @@
 { ... }:
 
 {
-  imports = [ ../modules/media.nix ../modules/sops.nix ../modules/tailscale.nix ../modules/blocky.nix ../modules/uptime-kuma.nix ../modules/glances.nix ../modules/glance.nix ];
+  imports = [ ../modules/media.nix ../modules/sops.nix ../modules/tailscale.nix ../modules/blocky.nix ../modules/uptime-kuma.nix ../modules/glances.nix ../modules/glance.nix ../modules/caddy.nix ];
 
   networking.hostName = "homelab";
 
