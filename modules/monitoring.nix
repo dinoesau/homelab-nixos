@@ -23,10 +23,11 @@
 
   services.beszel.agent = {
     enable = true;
+    # Secret file must contain `KEY=<token>` (EnvironmentFile format).
+    # systemd reads it as root, so 0400 root works with DynamicUser.
+    environmentFile = config.sops.secrets.beszel_agent_key.path;
     environment = {
       PORT = "45876";
-      # Raw token lives in sops (beszel_agent_key); path itself isn't secret.
-      KEY_FILE = config.sops.secrets.beszel_agent_key.path;
     };
   };
 

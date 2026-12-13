@@ -20,7 +20,8 @@
       restartUnits = [ "tailscaled-autoconnect.service" ];
     };
     secrets.beszel_agent_key = {
-      # Raw token from hub UI (Add System). Restart agent on rotation.
+      # Value must be `KEY=<token from hub UI>` (EnvironmentFile format).
+      # systemd reads it as root; restart agent on rotation.
       restartUnits = [ "beszel-agent.service" ];
     };
   };
