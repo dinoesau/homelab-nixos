@@ -12,6 +12,11 @@
     authKeyFile = config.sops.secrets.tailscale_auth_key.path;
     openFirewall = true;
     extraUpFlags = [ "--ssh" ];
+    # Exit node: "server" activa IP forwarding (sin esto anuncia pero no rutea).
+    # extraSetFlags (no extraUpFlags) porque `tailscale set` corre en cada boot
+    # via tailscaled-set.service; `up` solo corre al (re)autenticar.
+    useRoutingFeatures = "server";
+    extraSetFlags = [ "--advertise-exit-node" ];
   };
 
   networking.firewall.trustedInterfaces = [
