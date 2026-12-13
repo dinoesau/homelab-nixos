@@ -19,5 +19,9 @@
       # Re-run autoconnect when the key rotates.
       restartUnits = [ "tailscaled-autoconnect.service" ];
     };
+    secrets.beszel_agent_key = {
+      # Raw token from hub UI (Add System). Restart agent on rotation.
+      restartUnits = [ "beszel-agent.service" ];
+    };
   };
 }

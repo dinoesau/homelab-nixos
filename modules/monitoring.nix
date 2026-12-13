@@ -22,20 +22,18 @@
   ];
 
   services.beszel.agent = {
-    # Disabled until hub issues a KEY. Agent without KEY crash-loops with:
-    # "Failed to load public keys: no key provided".
-    # Flow: hub UI :8090 -> Add System -> copy KEY -> sops beszel_agent_key
-    # -> enable + wire environmentFile, redeploy.
-    enable = false;
+    enable = true;
     environment = {
       PORT = "45876";
+      # Raw token lives in sops (beszel_agent_key); path itself isn't secret.
+      KEY_FILE = config.sops.secrets.beszel_agent_key.path;
     };
   };
 
   # LAN-only: expose on wired LAN, not on tailscale0.
-  # 45876 stays closed until the agent is enabled with a KEY.
   networking.firewall.interfaces."enp1s0f1".allowedTCPPorts = [
     3001
     8090
+    45876
   ];
 }
