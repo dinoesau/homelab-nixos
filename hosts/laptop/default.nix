@@ -1,10 +1,10 @@
-# laptop1: portable machine with GUI. Includes media services.
-# Generate hardware report on target first:
-#   sudo nixos-facter -o hosts/facter/laptop1.json
+# laptop: portable machine with GUI. Includes media services.
+# Regenerate hardware report on target with:
+#   sudo nixos-facter -o hosts/laptop/facter.json
 { ... }:
 
 {
-  imports = [ ../modules/media.nix ../modules/sops.nix ../modules/tailscale.nix ../modules/blocky.nix ../modules/uptime-kuma.nix ../modules/glances.nix ../modules/glance.nix ../modules/caddy.nix ];
+  imports = [ ../../modules/media.nix ../../modules/sops.nix ../../modules/tailscale.nix ../../modules/blocky.nix ../../modules/uptime-kuma.nix ../../modules/glances.nix ../../modules/glance.nix ../../modules/caddy.nix ];
 
   networking.hostName = "homelab";
 

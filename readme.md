@@ -4,7 +4,7 @@
 ```bash
 nix run nixpkgs#nixos-anywhere -- \
   --flake .#laptop \
-  --generate-hardware-config nixos-facter facter.json \
+  --generate-hardware-config nixos-facter ./hosts/laptop/facter.json \
   root@192.168.100.3
 ```
 
@@ -22,6 +22,22 @@ Update dinoesau password
 ```bash
 sudo passwd -l dinoesau
 ```
+
+## Adding a second host
+
+Cada host tiene su carpeta con su `facter.json` (no se comparten):
+
+```bash
+mkdir hosts/servidor2
+# copiar hosts/laptop/default.nix como base y ajustar hostname/red
+nix run nixpkgs#nixos-anywhere -- \
+  --flake .#servidor2 \
+  --generate-hardware-config nixos-facter ./hosts/servidor2/facter.json \
+  root@<IP>
+git add hosts/servidor2/facter.json
+```
+
+Y en `flake.nix` agregar un bloque `nixosConfigurations.servidor2` igual al de `laptop` pero apuntando a `./hosts/servidor2/default.nix` y `hardware.facter.reportPath = ./hosts/servidor2/facter.json;`.
 
 ## Updating OS Host over ssh
 

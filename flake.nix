@@ -2,8 +2,6 @@
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
   inputs.disko.url = "github:nix-community/disko";
   inputs.disko.inputs.nixpkgs.follows = "nixpkgs";
-  inputs.nixos-facter-modules.inputs.nixpkgs.follows = "nixpkgs";
-  inputs.nixos-facter-modules.url = "github:numtide/nixos-facter-modules";
   inputs.nix-mineral.url = "github:cynicsketch/nix-mineral/v0.5.0-alpha";
   inputs.sops-nix.url = "github:Mic92/sops-nix";
   inputs.sops-nix.inputs.nixpkgs.follows = "nixpkgs";
@@ -12,7 +10,6 @@
     {
       nixpkgs,
       disko,
-      nixos-facter-modules,
       nix-mineral,
       sops-nix,
       ...
@@ -22,16 +19,6 @@
         system = "x86_64-linux";
         modules = [
           disko.nixosModules.disko
-          ./configuration.nix
-        ];
-      };
-      # tested with 2GB/2CPU droplet, 1GB droplets do not have enough RAM for kexec
-      nixosConfigurations.digitalocean = nixpkgs.lib.nixosSystem {
-        system = "x86_64-linux";
-        modules = [
-          ./digitalocean.nix
-          disko.nixosModules.disko
-          { disko.devices.disk.disk1.device = "/dev/vda"; }
           ./configuration.nix
         ];
       };
@@ -64,26 +51,27 @@
         ];
       };
 
-      # Slightly experimental: Like generic, but with nixos-facter (https://github.com/numtide/nixos-facter)
-      # nixos-anywhere --flake .#generic-nixos-facter --generate-hardware-config nixos-facter facter.json <hostname>
+      # Slightly experimental: Like generic, but with nixos-facter (https://github.com/nix-community/nixos-facter)
+      # nixos-anywhere --flake .#generic-nixos-facter --generate-hardware-config nixos-facter ./hosts/generic/facter.json <hostname>
+      # Uses nixpkgs' built-in hardware.facter (nixos-facter-modules is deprecated/upstreamed).
       nixosConfigurations.generic-nixos-facter = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
         modules = [
           disko.nixosModules.disko
           ./configuration.nix
-          nixos-facter-modules.nixosModules.facter
           {
-            config.facter.reportPath =
-              if builtins.pathExists ./facter.json then
-                ./facter.json
+            hardware.facter.reportPath =
+              if builtins.pathExists ./hosts/generic/facter.json then
+                ./hosts/generic/facter.json
               else
-                throw "Have you forgotten to run nixos-anywhere with `--generate-hardware-config nixos-facter ./facter.json`?";
+                throw "Have you forgotten to run nixos-anywhere with `--generate-hardware-config nixos-facter ./hosts/generic/facter.json`?";
           }
         ];
       };
 
 
-      # nixos-anywhere --flake .#laptop --generate-hardware-config nixos-facter facter.json <hostname>
+      # nixos-anywhere --flake .#laptop --generate-hardware-config nixos-facter ./hosts/laptop/facter.json <hostname>
+      # facter.json is committed per host, so later rebuilds/updates don't need to regenerate it.
       nixosConfigurations.laptop = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
         specialArgs = { inherit inputs; };
@@ -92,14 +80,9 @@
           disko.nixosModules.disko
           sops-nix.nixosModules.sops
           ./configuration.nix
-          ./hosts/laptop.nix
-          nixos-facter-modules.nixosModules.facter
+          ./hosts/laptop/default.nix
           {
-            config.facter.reportPath =
-              if builtins.pathExists ./facter.json then
-                ./facter.json
-              else
-                throw "Have you forgotten to run nixos-anywhere with `--generate-hardware-config nixos-facter ./facter.json`?";
+            hardware.facter.reportPath = ./hosts/laptop/facter.json;
           }
         ];
       };
