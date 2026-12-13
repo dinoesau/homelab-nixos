@@ -12,11 +12,12 @@
         "https://one.one.one.one/dns-query"
         "https://dns.quad9.net/dns-query"
       ];
-      upstreams.bootstrapDns = [
+      upstreams.init.strategy = "fast";
+      # Top-level in 0.29 (not under upstreams): used to resolve DoH hostnames.
+      bootstrapDns = [
         "tcp+udp:1.1.1.1"
         "tcp+udp:9.9.9.9"
       ];
-      upstreams.init.strategy = "fast";
       blocking = {
         denylists.ads = [
           "https://s3.amazonaws.com/lists.disconnect.me/simple_ad.txt"
