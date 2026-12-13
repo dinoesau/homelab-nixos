@@ -12,6 +12,11 @@
         "https://one.one.one.one/dns-query"
         "https://dns.quad9.net/dns-query"
       ];
+      upstreams.bootstrapDns = [
+        "tcp+udp:1.1.1.1"
+        "tcp+udp:9.9.9.9"
+      ];
+      upstreams.init.strategy = "fast";
       blocking = {
         denylists.ads = [
           "https://s3.amazonaws.com/lists.disconnect.me/simple_ad.txt"
@@ -30,10 +35,15 @@
   services.resolved.enable = false;
 
   # Host resolves via itself, Cloudflare as boot-time fallback.
-  networking.nameservers = lib.mkForce [
-    "127.0.0.1"
-    "1.1.1.1"
-  ];
+  # resolvconf left /etc/resolv.conf empty on this static networkd setup,
+  # so pin a static file instead of fighting the generator.
+  networking.resolvconf.enable = lib.mkForce false;
+  environment.etc."resolv.conf" = lib.mkForce {
+    text = ''
+      nameserver 127.0.0.1
+      nameserver 1.1.1.1
+    '';
+  };
   systemd.network.networks."10-enp1s0f1".dns = lib.mkForce [
     "127.0.0.1"
     "1.1.1.1"
