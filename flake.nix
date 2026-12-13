@@ -5,6 +5,8 @@
   inputs.nixos-facter-modules.inputs.nixpkgs.follows = "nixpkgs";
   inputs.nixos-facter-modules.url = "github:numtide/nixos-facter-modules";
   inputs.nix-mineral.url = "github:cynicsketch/nix-mineral/v0.5.0-alpha";
+  inputs.sops-nix.url = "github:Mic92/sops-nix";
+  inputs.sops-nix.inputs.nixpkgs.follows = "nixpkgs";
 
   outputs =
     {
@@ -12,6 +14,7 @@
       disko,
       nixos-facter-modules,
       nix-mineral,
+      sops-nix,
       ...
     }@inputs:
     {
@@ -87,6 +90,7 @@
         modules = [
           nix-mineral.nixosModules.nix-mineral
           disko.nixosModules.disko
+          sops-nix.nixosModules.sops
           ./configuration.nix
           ./hosts/laptop.nix
           nixos-facter-modules.nixosModules.facter
