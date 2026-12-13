@@ -4,7 +4,7 @@
 { ... }:
 
 {
-  imports = [ ../modules/media.nix ../modules/sops.nix ../modules/tailscale.nix ];
+  imports = [ ../modules/media.nix ../modules/sops.nix ../modules/tailscale.nix ../modules/blocky.nix ../modules/monitoring.nix ../modules/glance.nix ];
 
   networking.hostName = "acer-laptop";
 
