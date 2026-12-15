@@ -29,7 +29,8 @@ Cada host tiene su carpeta con su `facter.json` (no se comparten):
 
 ```bash
 mkdir hosts/servidor2
-# copiar hosts/laptop/default.nix como base y ajustar hostname/red
+# copiar hosts/laptop/default.nix, disk-config.nix y facter.json como base;
+# ajustar hostname/red en default.nix y el device by-id en disk-config.nix
 nix run nixpkgs#nixos-anywhere -- \
   --flake .#servidor2 \
   --generate-hardware-config nixos-facter ./hosts/servidor2/facter.json \
@@ -100,3 +101,11 @@ ssh root@192.168.100.3 'systemctl status tailscaled-autoconnect --no-pager; tail
 ### Nota reinstall: la host key cambia
 
 Disko borra el disco, asi que un reinstall genera host keys nuevas y el cifrado anterior ya no le sirve al host. Tu llave personal sigue siendo recipiente valido, asi que basta repetir el paso 2 (`ssh-to-age` + `updatekeys`) y rebuild. Nada secreto que copiar a mano.
+
+## Backups fuera del repo
+
+El repo guarda configuracion, no datos ni llaves. Respaldar aparte:
+
+- Llave age personal (`keys.txt`, excluida por `.gitignore`): sin ella no puedes editar ni rotar `sops/secrets.yml`.
+- Host keys SSH del host (`/etc/ssh/ssh_host_*`): sops-nix descifra con la host key. Si se pierden, hay que repetir el paso 2 de SOPS (`ssh-to-age` + `updatekeys`).
+- Datos de los servicios en el disco del host (`/var/lib`, media, etc.): disko formatea en cada reinstall, el repo no los cubre.
