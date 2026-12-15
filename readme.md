@@ -77,8 +77,8 @@ ssh root@192.168.100.3 'cat /etc/ssh/ssh_host_ed25519_key.pub' | nix run nixpkgs
 Copia esa salida y verifica que sea la misma que ya esta registrada en `.sops.yaml`.
 
 ```bash
-sops updatekeys sops/secrets.yml
-git add .sops.yaml sops/secrets.yml
+sops updatekeys hosts/laptop/secrets.yml
+git add .sops.yaml hosts/laptop/secrets.yml
 git commit -m "sops: grant laptop host access"
 ```
 
@@ -106,6 +106,6 @@ Disko borra el disco, asi que un reinstall genera host keys nuevas y el cifrado 
 
 El repo guarda configuracion, no datos ni llaves. Respaldar aparte:
 
-- Llave age personal (`keys.txt`, excluida por `.gitignore`): sin ella no puedes editar ni rotar `sops/secrets.yml`.
+- Llave age personal (`keys.txt`, excluida por `.gitignore`): sin ella no puedes editar ni rotar `hosts/laptop/secrets.yml`.
 - Host keys SSH del host (`/etc/ssh/ssh_host_*`): sops-nix descifra con la host key. Si se pierden, hay que repetir el paso 2 de SOPS (`ssh-to-age` + `updatekeys`).
 - Datos de los servicios en el disco del host (`/var/lib`, media, etc.): disko formatea en cada reinstall, el repo no los cubre.

@@ -5,10 +5,13 @@
 # age key ever has to be copied to the target. The matching age recipient
 # (derived from /etc/ssh/ssh_host_ed25519_key.pub) must be listed in
 # .sops.yaml alongside your personal key.
+#
+# Secrets are per-host: each host sets its own `sops.defaultSopsFile`
+# (e.g. hosts/<host>/secrets.yml). This module only declares the shared
+# sops-nix options and the secret names.
 { ... }:
 {
   sops = {
-    defaultSopsFile = ../sops/secrets.yml;
     defaultSopsFormat = "yaml";
 
     age.sshKeyPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];

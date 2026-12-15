@@ -2,7 +2,7 @@
 #
 # The auth key is a (reusable or ephemeral) pre-auth key from
 # https://login.tailscale.com/admin/settings/keys, stored as the
-# `tailscale_auth_key` entry in sops/secrets.yml. NixOS provides
+# `tailscale_auth_key` entry in hosts/laptop/secrets.yml. NixOS provides
 # tailscaled-autoconnect.service, which runs `tailscale up --auth-key`
 # automatically when authKeyFile is set — no custom systemd unit needed.
 { config, ... }:

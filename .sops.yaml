@@ -3,7 +3,7 @@ keys:
   - &laptop age19m0fus9nxr9pa3re2xkj9t2t29srg20zvlqxzzclqw53hqwjg9vqwhjqqk
 
 creation_rules:
-  - path_regex: secrets\.ya?ml$
+  - path_regex: hosts/[^/]+/secrets\.ya?ml$
     unencrypted_comment_regex: "sops:decrypt"
     key_groups:
       - age:
