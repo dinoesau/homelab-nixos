@@ -27,7 +27,7 @@ Verifica con `sops --version` y `age --version`.
 
 ```bash
 export SOPS_AGE_KEY='AGE-SECRET-KEY-...pedida-al-owner...'
-sops -d secrets.yml
+sops -d hosts/laptop/secrets.yml
 ```
 
 Guarda la llave en `~/.zshrc` o `~/.bashrc` para no exportarla cada vez.
@@ -36,7 +36,7 @@ Nunca hagas commit de `keys.txt` ni de la llave.
 ## Editar
 
 ```bash
-sops secrets.yml
+sops hosts/laptop/secrets.yml
 ```
 
 Guarda y cierra, haz commit solo si ves `ENC[AES256_GCM,...]`.
@@ -44,7 +44,7 @@ Guarda y cierra, haz commit solo si ves `ENC[AES256_GCM,...]`.
 ## Verificar
 
 ```bash
-sops filestatus secrets.yml
+sops filestatus hosts/laptop/secrets.yml
 ```
 
 `{"encrypted":true}` = listo para commit.
@@ -58,9 +58,9 @@ Manten todo en memoria o pipe.
 
 ```yaml
 script:
-  - sops filestatus secrets.yml
-  - sops exec-env secrets.yml 'npm run build'
-  - sops decrypt secrets.yml | kubectl apply -f -
+  - sops filestatus hosts/laptop/secrets.yml
+  - sops exec-env hosts/laptop/secrets.yml 'npm run build'
+  - sops decrypt hosts/laptop/secrets.yml | kubectl apply -f -
 ```
 
 `exec-env` solo funciona con archivo plano `string:string`.

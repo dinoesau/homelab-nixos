@@ -8,6 +8,9 @@
 
   networking.hostName = "homelab";
 
+  # Host-local secrets. Only used on this host.
+  sops.defaultSopsFile = ./secrets.yml;
+
   # Wired is static, no DHCP. Same 192.168.100.3/24 as the old lease, so hitless.
   networking.useDHCP = false;
   networking.dhcpcd.extraConfig = "nohook hostname";
