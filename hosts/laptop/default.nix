@@ -17,7 +17,7 @@
 
   systemd.network.enable = true;
   systemd.network.networks."10-enp1s0f1" = {
-    matchConfig.MACAddress = "98:28:a6:26:e1:a4";
+    matchConfig.Name = "enp1s0f1";
     address = [ "192.168.100.3/24" ];
     routes = [ { Gateway = "192.168.100.1"; } ];
     dns = [ "192.168.100.1" "8.8.8.8" "1.1.1.1" ];
@@ -32,7 +32,7 @@
 
   # Wireless stays DHCP as fallback, but never adopts transient hostname.
   systemd.network.networks."10-wlp2s0" = {
-    matchConfig.MACAddress = "00:f4:8d:65:a7:21";
+    matchConfig.Name = "wlp2s0";
     networkConfig.DHCP = "yes";
     dhcpV4Config.UseHostname = false;
     dhcpV4Config.RouteMetric = 2048;
