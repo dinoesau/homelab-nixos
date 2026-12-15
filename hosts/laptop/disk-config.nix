@@ -1,9 +1,13 @@
+# Disco de laptop (Toshiba 1TB). Cada host tiene el suyo en
+# hosts/<host>/disk-config.nix, porque el device es hardware fisico.
 # Example to create a bios compatible gpt partition
 { lib, ... }:
 {
   disko.devices = {
     disk.disk1 = {
-      device = lib.mkDefault "/dev/sda";
+      # /dev/sda en este host es el Toshiba de 1TB (ver hosts/laptop/facter.json).
+      # by-id en vez de /dev/sda para que no dependa del orden de deteccion.
+      device = lib.mkDefault "/dev/disk/by-id/ata-TOSHIBA_MQ04ABF100_88NLS4T2S";
       type = "disk";
       content = {
         type = "gpt";

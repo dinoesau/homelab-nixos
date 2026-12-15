@@ -4,7 +4,7 @@
 { ... }:
 
 {
-  imports = [ ../../modules/media.nix ../../modules/sops.nix ../../modules/tailscale.nix ../../modules/blocky.nix ../../modules/uptime-kuma.nix ../../modules/glances.nix ../../modules/glance.nix ../../modules/caddy.nix ];
+  imports = [ ./disk-config.nix ../../modules/media.nix ../../modules/sops.nix ../../modules/tailscale.nix ../../modules/blocky.nix ../../modules/uptime-kuma.nix ../../modules/glances.nix ../../modules/glance.nix ../../modules/caddy.nix ];
 
   networking.hostName = "homelab";
 
@@ -70,6 +70,10 @@
   };
 
   services.upower.ignoreLid = true;
+
+  # Fijado al instalar. No subir a ciegas: stateVersion solo se cambia al
+  # reinstalar/migrar, nunca en un update rutinario.
+  system.stateVersion = "24.05";
 
   system.autoUpgrade = {
     enable = true;

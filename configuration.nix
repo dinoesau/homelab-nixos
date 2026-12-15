@@ -8,15 +8,22 @@
   imports = [
     (modulesPath + "/installer/scan/not-detected.nix")
     (modulesPath + "/profiles/qemu-guest.nix")
-    ./disk-config.nix
   ];
   boot.loader.grub = {
     # no need to set devices, disko will add all devices that have a EF02 partition to the list already
     # devices = [ ];
     efiSupport = true;
     efiInstallAsRemovable = true;
+    configurationLimit = 5;
   };
-  services.openssh.enable = true;
+  services.openssh = {
+    enable = true;
+    settings = {
+      # Solo keys: ni root ni nadie entra con password.
+      PermitRootLogin = "prohibit-password";
+      PasswordAuthentication = false;
+    };
+  };
 
   environment.systemPackages = map lib.lowPrio [
     pkgs.curl
@@ -26,7 +33,6 @@
   users.users.root.initialPassword = "1234";
   users.users.root.openssh.authorizedKeys.keys =
   [
-    # change this to your ssh key
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBkyX9eAJ3fNQWar2uzRJd3cH8WCD/5bGWnBeRoKHIGx esaum@MacBook-Pro-de-Esau.local"
   ] ++ (args.extraPublicKeys or []); # this is used for unit-testing this module and can be removed if not needed
 
@@ -39,9 +45,7 @@
     ];
   };
 
-  system.stateVersion = "24.05";
-
-  # Automatic updating
+  # Automatic updating (dates/enable aqui; el flake por host se fija en hosts/<host>).
   system.autoUpgrade.enable = true;
   system.autoUpgrade.dates = "weekly";
 
