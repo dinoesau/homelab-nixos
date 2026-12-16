@@ -31,8 +31,10 @@
   };
 
   # Wireless stays DHCP as fallback, but never adopts transient hostname.
+  # Optional link: never block boot/switch waiting for wifi carrier.
   systemd.network.networks."10-wlp2s0" = {
     matchConfig.Name = "wlp2s0";
+    linkConfig.RequiredForOnline = "no";
     networkConfig.DHCP = "yes";
     dhcpV4Config.UseHostname = false;
     dhcpV4Config.RouteMetric = 2048;
