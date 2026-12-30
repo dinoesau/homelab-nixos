@@ -1,5 +1,3 @@
-# BlockyUI: web dashboard for Blocky DNS. LAN-only via per-interface firewall.
-# Upstream ships a standalone Bun executable (no Node/Docker needed).
 { lib, pkgs, ... }:
 let
   blockyUi = pkgs.stdenv.mkDerivation rec {
@@ -66,6 +64,5 @@ in
     };
   };
 
-  # LAN-only: expose on wired LAN, not on tailscale0.
   networking.firewall.interfaces."enp1s0f1".allowedTCPPorts = [ 3000 ];
 }

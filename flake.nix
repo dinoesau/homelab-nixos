@@ -15,8 +15,6 @@
       ...
     }@inputs:
     {
-      # nixos-anywhere --flake .#laptop --generate-hardware-config nixos-facter ./hosts/laptop/facter.json <hostname>
-      # facter.json is committed per host, so later rebuilds/updates don't need to regenerate it.
       nixosConfigurations.laptop = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
         specialArgs = { inherit inputs; };

@@ -1,4 +1,3 @@
-# Shared media services.
 { config, pkgs, ... }:
 
 {

@@ -1,6 +1,3 @@
-# laptop: portable machine with GUI. Includes media services.
-# Regenerate hardware report on target with:
-#   sudo nixos-facter -o hosts/laptop/facter.json
 { ... }:
 
 {
@@ -8,10 +5,8 @@
 
   networking.hostName = "homelab";
 
-  # Host-local secrets. Only used on this host.
   sops.defaultSopsFile = ./secrets.yml;
 
-  # Wired is static, no DHCP. Same 192.168.100.3/24 as the old lease, so hitless.
   networking.useDHCP = false;
   networking.dhcpcd.extraConfig = "nohook hostname";
 
@@ -30,8 +25,6 @@
     dhcpV6Config.UseHostname = false;
   };
 
-  # Wireless stays DHCP as fallback, but never adopts transient hostname.
-  # Optional link: never block boot/switch waiting for wifi carrier.
   systemd.network.networks."10-wlp2s0" = {
     matchConfig.Name = "wlp2s0";
     linkConfig.RequiredForOnline = "no";
@@ -76,8 +69,6 @@
 
   services.upower.ignoreLid = true;
 
-  # Fijado al instalar. No subir a ciegas: stateVersion solo se cambia al
-  # reinstalar/migrar, nunca en un update rutinario.
   system.stateVersion = "24.05";
 
   system.autoUpgrade = {

@@ -1,4 +1,3 @@
-# Glance dashboard: links + status monitors only. LAN-only.
 { ... }:
 {
   services.glance = {

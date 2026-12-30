@@ -1,7 +1,3 @@
-# Caddy: HTTP catch-all + HTTPS for `homelab` (short MagicDNS/LAN name).
-# https://homelab/ uses `tls internal` because a single-label name can never
-# get a public ACME cert. Clients must trust Caddy's local root CA once.
-# Reachable via LAN IP, tail IP and MagicDNS name (tailscale0 trusts all ports).
 { ... }:
 {
   services.caddy = {
