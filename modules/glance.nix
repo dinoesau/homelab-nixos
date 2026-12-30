@@ -1,4 +1,4 @@
-{ ... }:
+{ lib, ... }:
 {
   services.glance = {
     enable = true;
@@ -38,6 +38,14 @@
                   ];
                 }
                 {
+                  type = "docker-containers";
+                  title = "Containers";
+                }
+                {
+                  type = "server-stats";
+                  title = "Server Stats";
+                }
+                {
                   type = "bookmarks";
                   groups = [
                     {
@@ -68,6 +76,15 @@
           ];
         }
       ];
+    };
+  };
+
+  systemd.services.glance = {
+    wants = [ "docker.socket" ];
+    after = [ "docker.socket" ];
+    serviceConfig = {
+      SupplementaryGroups = [ "docker" ];
+      PrivateUsers = lib.mkForce false;
     };
   };
 
