@@ -26,7 +26,7 @@
                     }
                     {
                       title = "Uptime Kuma";
-                      url = "http://192.168.100.3:3001";
+                      url = "http://192.168.100.3:3001/dashboard";
                     }
                     {
                       title = "Glances";
@@ -50,7 +50,7 @@
                         }
                         {
                           title = "Uptime Kuma";
-                          url = "http://192.168.100.3:3001";
+                          url = "http://192.168.100.3:3001/dashboard";
                         }
                         {
                           title = "Glances";
