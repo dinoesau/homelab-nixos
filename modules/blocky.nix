@@ -1,24 +1,8 @@
 # Declarative DNS + adblock. LAN serves on :53, host itself uses 127.0.0.1.
-{ lib, pkgs, ... }:
-let
-  # Pinned nixpkgs 26.05 ships blocky 0.29.0, which predates /api/stats
-  # (needs >= 0.33 for BlockyUI stats). Build 0.38.0 like current nixpkgs,
-  # with Go 1.27 from the same pinned nixpkgs.
-  blocky = (pkgs.blocky.override { buildGoModule = pkgs.buildGo127Module; }).overrideAttrs (old: {
-    version = "0.38.0";
-    src = pkgs.fetchFromGitHub {
-      owner = "0xERR0R";
-      repo = "blocky";
-      rev = "v0.38.0";
-      hash = "sha256-Yoedg9NfcXh8LBgyH3/StQpRcJ0jyg4K3s6UYUKGrDs=";
-    };
-    vendorHash = "sha256-ChGbzXzI8GTOO2/1v/3X63zzENo3aHbNukGv/fRaCQM=";
-  });
-in
+{ lib, ... }:
 {
   services.blocky = {
     enable = true;
-    package = blocky;
     settings = {
       ports = {
         dns = 53;
